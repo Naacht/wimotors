@@ -1,0 +1,163 @@
+/* ==========================
+   SECTION SERVICES - HOME PAGE
+   ========================== */
+
+.services-section {
+  background-color: #000;
+  color: #fff;
+  padding: 8vh 4vw;
+  text-align: center;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TITRE */
+.services-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  color: #f39c12;
+}
+
+.services-subtitle {
+  color: #ccc;
+  font-size: 1.05rem;
+  margin-bottom: 50px;
+  line-height: 1.5;
+}
+
+/* ==========================
+   CARTES
+   ========================== */
+
+.services-cards {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 30px;
+  flex-wrap: nowrap;
+  margin-bottom: 50px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.services-cards::-webkit-scrollbar {
+  display: none;
+}
+
+/* CARTE */
+.service-card {
+  background-color: #000000;
+  border: 1px solid rgba(243, 156, 18, 0.2);
+  border-radius: 12px;
+  padding: 30px 25px;
+  width: 28%;
+  min-width: 260px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+.service-card:hover {
+  border-color: #f39c12;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(243, 156, 18, 0.25);
+}
+
+/* IMAGE */
+.service-image {
+  color: #ccc;
+  width: 35px;           /* Réduit de 45px à 35px */
+  height: 35px;          /* Réduit de 45px à 35px */
+  object-fit: contain;
+  margin-bottom: 14px;
+  opacity: 0.95;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  filter: brightness(0) invert(1);
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* TITRE ET TEXTE */
+.service-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #f39c12;
+  text-transform: capitalize;
+}
+
+.service-card p {
+  color: #d6d6d6;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* ==========================
+   BOUTON
+   ========================== */
+
+.services-main-button {
+  display: inline-block;
+  background-color: transparent;
+  color: #f39c12;
+  border: 2px solid #f39c12;
+  padding: 12px 32px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.services-main-button:hover {
+  background-color: #f39c12;
+  color: #000;
+  box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+  transform: translateY(-3px);
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media (max-width: 1024px) {
+  .services-cards {
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .service-card {
+    width: 45%;
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-title {
+    font-size: 1.9rem;
+  }
+
+  .services-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-card {
+    width: 90%;
+    max-width: 380px;
+  }
+}

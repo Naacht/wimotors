@@ -1,0 +1,145 @@
+.vehicle-section {
+  background-color: #000;
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+.vehicle-grid {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  justify-items: center;
+}
+
+/* Carte véhicule */
+.vehicle-card {
+  background-color: #111;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 340px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.vehicle-card:hover {
+  border-color: #f39c12;
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(243, 156, 18, 0.15);
+}
+
+/* Image */
+.vehicle-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.vehicle-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; 
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.vehicle-card:hover .vehicle-image {
+  transform: scale(1.05);
+}
+
+/* Prix overlay */
+.vehicle-price {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: rgba(243, 156, 18, 0.9);
+  color: black;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.vehicle-model {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 15px;
+  color: #fff;
+}
+
+.vehicle-description {
+  font-size: 0.95rem;
+  color: #bbb;
+  margin-bottom: 15px;
+}
+
+.vehicle-specs {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 14px;
+}
+
+/* Bouton principal */
+.vehicle-button-container {
+  margin-top: 50px;
+}
+
+.vehicle-button {
+  display: inline-block;
+  background-color: transparent;
+  color: #f39c12;
+  border: 2px solid #f39c12;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.vehicle-button:hover {
+  background-color: #f39c12;
+  color: #000;
+  box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+}
+
+/* Aucun véhicule */
+.no-vehicle {
+  background-color: #111;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  color: #ccc;
+}
+
+.no-vehicle-subtext {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .vehicle-card {
+    max-width: 90%;
+  }
+}

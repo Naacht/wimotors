@@ -1,0 +1,59 @@
+.privacy-page {
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  color: #f5f5f5;
+  font-family: 'Poppins', sans-serif;
+  padding: 80px 20px;
+  min-height: 100vh;
+}
+
+.privacy-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.privacy-title {
+  color: #f39c12;
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.privacy-update {
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 0.9rem;
+}
+
+section {
+  margin-bottom: 35px;
+}
+
+section h2 {
+  color: #f39c12;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+section p, section ul {
+  color: #ddd;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul li {
+  margin-bottom: 6px;
+}
+
+strong {
+  color: #fff;
+}

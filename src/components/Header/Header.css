@@ -1,0 +1,317 @@
+/* Header principal avec effet glassmorphism */
+.header {
+  background-color: #000;
+  color: white;
+  padding: 20px 0;
+  position: relative;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Header au scroll - devient opaque */
+.header.scrolled {
+  background-color: rgba(0, 0, 0, 0.95);
+  padding: 12px 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-text {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: white;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+  font-style: italic;
+}
+
+.logo-text:hover {
+  transform: scale(1.05);
+  color: #f39c12;
+  text-shadow: 0 0 20px rgba(243, 156, 18, 0.6);
+}
+
+/* Effet décoratif sous le logo */
+.logo-text::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.logo-text:hover::after {
+  width: 100%;
+}
+
+/* Navigation desktop */
+.desktop-nav {
+  display: none;
+}
+
+.desktop-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.desktop-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 20px;
+  border-radius: 8px;
+  position: relative;
+  display: block;
+}
+
+.desktop-nav ul li a:hover {
+  color: #f39c12;
+  background-color: rgba(243, 156, 18, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Soulignement animé sous le lien actif/hover */
+.desktop-nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.desktop-nav ul li a:hover::after {
+  width: 70%;
+}
+
+/* Menu burger */
+.burger-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 25px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.burger-line {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.burger-menu:hover .burger-line {
+  background-color: #f39c12;
+}
+
+/* Animation du burger vers X */
+.burger-menu.active .burger-line:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+  background-color: #f39c12;
+}
+
+.burger-menu.active .burger-line:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.burger-menu.active .burger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+  background-color: #f39c12;
+}
+
+/* Navigation mobile */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 999;
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mobile-nav-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.mobile-nav-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.98) 0%, rgba(0, 0, 0, 0.95) 100%);
+  padding: 80px 30px 30px;
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid rgba(243, 156, 18, 0.3);
+}
+
+.mobile-nav.active .mobile-nav-content {
+  transform: translateY(0);
+}
+
+.mobile-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-nav ul li {
+  margin-bottom: 15px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.mobile-nav.active ul li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animation décalée */
+.mobile-nav.active ul li:nth-child(1) { transition-delay: 0.1s; }
+.mobile-nav.active ul li:nth-child(2) { transition-delay: 0.15s; }
+.mobile-nav.active ul li:nth-child(3) { transition-delay: 0.2s; }
+.mobile-nav.active ul li:nth-child(4) { transition-delay: 0.25s; }
+
+.mobile-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.mobile-nav ul li a:hover {
+  color: #f39c12;
+  padding-left: 15px;
+  background-color: rgba(243, 156, 18, 0.05);
+}
+
+.mobile-nav ul li a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+  transition: width 0.3s ease;
+  transform: translateY(-50%);
+}
+
+.mobile-nav ul li a:hover::before {
+  width: 8px;
+}
+
+/* Responsive - Desktop */
+@media (min-width: 768px) {
+  .header-container {
+    padding: 0 40px;
+  }
+  
+  .logo-text {
+    font-size: 2.8rem;
+  }
+  
+  .desktop-nav {
+    display: block;
+  }
+  
+  .burger-menu {
+    display: none;
+  }
+  
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* Empêcher le scroll quand le menu est ouvert */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Responsive petits écrans */
+@media (max-width: 480px) {
+  .header-container {
+    padding: 0 15px;
+  }
+  
+  .logo-text {
+    font-size: 2rem;
+  }
+  
+  .mobile-nav ul li a {
+    font-size: 1.2rem;
+  }
+}

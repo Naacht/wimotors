@@ -1,0 +1,240 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  /* ↓ Ajuste ici la hauteur selon ton goût : 80vh recommandé */
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background-color: #000000;
+}
+
+/* Fond noir */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  z-index: -2;
+}
+
+/* Container principal */
+.hero-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 40px; /* ↓ Plus compact */
+  gap: 40px;
+  align-items: center;
+}
+
+/* Section gauche - Carrousel */
+.hero-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Section droite - Contenu */
+.hero-right {
+  flex: 1;
+  padding-left: 40px;
+}
+
+.hero-content {
+  max-width: 600px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Titre principal */
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+/* Sous-titre orange */
+.hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #f39c12;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Description */
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Boutons */
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Styles de base */
+.btn {
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Bouton principal (blanc/noir/orange au hover) */
+.btn-primary {
+  background-color: white;
+  color: #000000;
+  border-color: white;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: #f39c12;
+  border-color: #f39c12;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+}
+
+/* Bouton secondaire (transparent/blanc/orange) */
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border-color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #f39c12;
+  color: white;
+  border-color: #f39c12;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+}
+
+/* Élément décoratif discret (orange doux) */
+.hero-decoration {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(243, 156, 18, 0.1), transparent);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 40px 20px;
+  }
+
+  .hero-right {
+    padding-left: 0;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-left {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .btn {
+    min-width: 150px;
+    padding: 12px 24px;
+  }
+
+  .hero-left {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-container {
+    padding: 20px 15px;
+    gap: 25px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    min-width: 140px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .hero-left {
+    max-width: 300px;
+  }
+}

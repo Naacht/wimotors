@@ -1,0 +1,182 @@
+.carrousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.carrousel {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+.slide:hover img {
+  transform: scale(1.05);
+}
+
+/* Flèches personnalisées */
+.custom-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  color: #1a3d2e;
+}
+
+.custom-arrow:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.custom-prev {
+  left: 15px;
+}
+
+.custom-next {
+  right: 15px;
+}
+
+/* Styles pour react-slick */
+.slick-slider {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.slick-list {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  height: 300px;
+}
+
+.slick-track {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  height: 300px;
+}
+
+.slick-slide {
+  display: none;
+  float: left;
+  height: 300px;
+  min-height: 1px;
+}
+
+.slick-slide.slick-active {
+  display: block;
+}
+
+.slick-slide > div {
+  height: 100%;
+}
+
+.slick-slide > div > div {
+  height: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .carrousel {
+    height: 250px;
+    border-radius: 10px;
+  }
+  
+  .slide {
+    height: 250px;
+  }
+  
+  .slick-list {
+    height: 250px;
+  }
+  
+  .slick-track {
+    height: 250px;
+  }
+  
+  .slick-slide {
+    height: 250px;
+  }
+  
+  .custom-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .custom-prev {
+    left: 10px;
+  }
+  
+  .custom-next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrousel {
+    height: 200px;
+    border-radius: 8px;
+  }
+  
+  .slide {
+    height: 200px;
+  }
+  
+  .slick-list {
+    height: 200px;
+  }
+  
+  .slick-track {
+    height: 200px;
+  }
+  
+  .slick-slide {
+    height: 200px;
+  }
+  
+  .custom-arrow {
+    width: 35px;
+    height: 35px;
+  }
+}

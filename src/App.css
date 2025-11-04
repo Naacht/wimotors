@@ -1,38 +1,83 @@
-.App {
-  text-align: center;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   STYLE GLOBAL WI & MOTORS
+   =========================== */
+
+/* Réinitialisation de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Fond général du site */
+html, body {
+  width: 100%;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  color: #fff;
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
-.App-link {
-  color: #61dafb;
+/* Liens globaux */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+a:hover {
+  color: #f39c12;
+}
+
+/* Titres */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Conteneur centralisé */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===========================
+   ÉLÉMENTS SPÉCIFIQUES
+   =========================== */
+
+/* Footer et Header cohérents */
+header, footer {
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  color: #fff;
+}
+
+/* Espacement de sections */
+section {
+  padding: 60px 20px;
+}
+
+/* Transitions douces sur tout */
+img, button, .vehicle-card, a {
+  transition: all 0.3s ease;
+}
+
+/* Correction du "fond bizarre" en bas */
+#root {
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  min-height: 100vh;
+}
+
+/* Supprime tout espace blanc en dessous du contenu */
+body::after {
+  content: "";
+  display: block;
+  height: 0;
+  background: none;
 }

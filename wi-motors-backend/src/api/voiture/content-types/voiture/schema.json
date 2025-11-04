@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "voitures",
+  "info": {
+    "singularName": "voiture",
+    "pluralName": "voitures",
+    "displayName": "voiture"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "model": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "transmission": {
+      "type": "string"
+    },
+    "mileage": {
+      "type": "decimal"
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}
